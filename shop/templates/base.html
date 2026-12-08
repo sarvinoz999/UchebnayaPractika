@@ -1,0 +1,56 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{%block title%}{%endblock%}</title>
+    <link rel="icon" href="{%static 'app.ico'%}">
+    <style>
+        *{
+            font-family: Arial;
+        }
+        .main-bg{
+            background-color: #FFFFFF;
+        }
+        .sub-bg{
+            background-color: #E5F1EA;
+        }
+        .accent{
+            background-color: #24684D;
+        }
+        .main-card{
+            display: flex;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid black;
+            max-width: 756px;
+        }
+        .product-pic{
+            width: 256px;
+        }
+        .logo{
+            width: 128px;
+        }
+        .product-info{
+            margin: 10px;
+            flex-grow: 1;
+        }
+        .product-title{
+            text-align: center;
+            padding-bottom: 40px;
+        }
+        .low-stock{
+            background-color: #FFC5AD ;
+        }
+        .user-info{
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+    {%block styles%}{%endblock%}
+</head>
+<body>
+    <div><img src="{%static 'logo.png'%}" class="logo"></div>
+    {%block content%}{%endblock%}
+</body>
+</html>

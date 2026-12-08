@@ -1,0 +1,20 @@
+{% load static %}
+{% for product in products %}
+<div class="main-card">
+    <img class="product-pic"
+         src="{% if product.image %}{% static product.image %}{% else %}{% static 'picture.png' %}{% endif %}" />
+
+    <div class="product-info">
+        <div class="product-title">
+            {{ product.factory }} | {{ product.name }}
+        </div>
+        <div>Категория: {{ product.category }}</div>
+        <div>Количество: {{ product.stockitem_set.first.quantity_for_order }}</div>
+        <div>Материал: {{ product.material }}</div>
+    </div>
+
+    <div>
+        <b>Цена: {{ product.price }} руб.</b>
+    </div>
+</div>
+{% endfor %}
