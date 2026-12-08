@@ -6,6 +6,8 @@
 #   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
 # Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
+from django.db.models import Sum
+from datetime import date, timedelta
 
 
 class Category(models.Model):
@@ -15,6 +17,9 @@ class Category(models.Model):
         managed = False
         db_table = 'category'
 
+    def __str__(self):
+        return self.category
+
 
 class DopMaterial(models.Model):
     dopmaterial = models.TextField(blank=True, null=True)
@@ -22,6 +27,9 @@ class DopMaterial(models.Model):
     class Meta:
         managed = False
         db_table = 'dop_material'
+
+    def __str__(self):
+        return self.dopmaterial
 
 
 class Factory(models.Model):
@@ -31,6 +39,9 @@ class Factory(models.Model):
         managed = False
         db_table = 'factory'
 
+    def __str__(self):
+        return self.factory
+
 
 class MainMaterial(models.Model):
     main_material = models.TextField(blank=True, null=True)
@@ -38,6 +49,9 @@ class MainMaterial(models.Model):
     class Meta:
         managed = False
         db_table = 'main_material'
+
+    def __str__(self):
+        return self.main_material
 
 
 class Material(models.Model):
@@ -47,6 +61,15 @@ class Material(models.Model):
     class Meta:
         managed = False
         db_table = 'material'
+
+    def __str__(self):
+        main = self.main_material.main_material if self.main_material else ""
+        dop = self.dop_material.dopmaterial if self.dop_material else ""
+        if main and dop:
+            return f"{main}, {dop}"
+        elif main:
+            return main
+        return ""
 
 
 class OrderProduct(models.Model):
@@ -60,6 +83,9 @@ class OrderProduct(models.Model):
         managed = False
         db_table = 'order_product'
 
+    def __str__(self):
+        return f"{self.product} - {self.price_per_unit} руб."
+
 
 class Orders(models.Model):
     order_date = models.DateField(blank=True, null=True)
@@ -68,6 +94,9 @@ class Orders(models.Model):
     class Meta:
         managed = False
         db_table = 'orders'
+
+    def __str__(self):
+        return f"заказ {self.user} от {self.order_date}"
 
 
 class Product(models.Model):
@@ -85,6 +114,45 @@ class Product(models.Model):
         managed = False
         db_table = 'product'
 
+    def __str__(self):
+        return self.name
+
+    @property
+    def count(self):
+        total = self.stockitem_set.aggregate(total=Sum('quantity_for_order'))['total']
+        return total or 0
+
+    @property
+    def count_as_word(self):
+        if self.count > 5:
+            return "Много"
+        return "Мало"
+
+    @property
+    def bg_class(self):
+        if self.count <= 3:
+            return "low-stock"
+        return ""
+
+    @property
+    def has_prev_month_orders(self):
+        today = date.today()
+        first_of_this = today.replace(day=1)
+        last_of_prev = first_of_this - timedelta(days=1)
+        first_of_prev = last_of_prev.replace(day=1)
+        return OrderProduct.objects.filter(
+            product=self,
+            order__order_date__range=(first_of_prev, last_of_prev)
+        ).exists()
+
+    @property
+    def discounted_price(self):
+        return round(self.price * 0.75)
+
+    @property
+    def actual_price(self):
+        return self.price if self.has_prev_month_orders else self.discounted_price
+
 
 class Role(models.Model):
     role = models.TextField(blank=True, null=True)
@@ -93,6 +161,8 @@ class Role(models.Model):
         managed = False
         db_table = 'role'
 
+    def __str__(self):
+        return self.role
 
 class StockItem(models.Model):
     product = models.ForeignKey(Product, models.DO_NOTHING, blank=True, null=True)
@@ -103,6 +173,9 @@ class StockItem(models.Model):
         managed = False
         db_table = 'stock_item'
 
+    def __str__(self):
+        return f"{self.quantity_for_order} шт."
+
 
 class Subcategory(models.Model):
     subcategory = models.TextField(blank=True, null=True)
@@ -110,6 +183,9 @@ class Subcategory(models.Model):
     class Meta:
         managed = False
         db_table = 'subcategory'
+
+    def __str__(self):
+        return self.subcategory
 
 
 class User(models.Model):
@@ -123,6 +199,9 @@ class User(models.Model):
         managed = False
         db_table = 'user'
 
+    def __str__(self):
+        return f"{self.second_name} {self.first_name} {self.last_name}"
+
 
 class Variant(models.Model):
     variant = models.TextField(blank=True, null=True)
@@ -130,3 +209,6 @@ class Variant(models.Model):
     class Meta:
         managed = False
         db_table = 'variant'
+
+    def __str__(self):
+        return self.variant
