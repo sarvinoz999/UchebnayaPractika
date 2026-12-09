@@ -88,15 +88,25 @@ class OrderProduct(models.Model):
 
 
 class Orders(models.Model):
-    order_date = models.DateField(blank=True, null=True)
-    user = models.ForeignKey('User', models.DO_NOTHING, blank=True, null=True)
+    order_date = models.DateField(blank=True, null=True, verbose_name="Дата заказа")
+    user = models.ForeignKey('User', models.DO_NOTHING, blank=True, null=True, verbose_name="Пользователь")
 
     class Meta:
         managed = False
         db_table = 'orders'
+        verbose_name = "Заказ"
+        verbose_name_plural = "Заказы"
 
     def __str__(self):
-        return f"заказ {self.user} от {self.order_date}"
+        return f"Заказ {self.id} от {self.order_date}"
+
+    @property
+    def total_sum(self):
+        total_sum = 0
+        for oi in self.orderproduct_set.all():
+            if oi.quantity and oi.price_per_unit:
+                total_sum += oi.quantity * oi.price_per_unit
+        return total_sum
 
 
 class Product(models.Model):
