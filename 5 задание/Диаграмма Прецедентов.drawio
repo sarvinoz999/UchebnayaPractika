@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Use Case" id="0Oy3jvbxK3Pj9ssKrQs2">
+    <mxGraphModel dx="1414" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="OtdKiToaDeNQW_gQfma5-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeWidth=2;align=top;verticalAlign=top;spacingTop=10;" value="Интернет-магазин «Тропа»" vertex="1">
+          <mxGeometry height="460" width="340" x="560" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Клиент" vertex="1">
+          <mxGeometry height="80" width="40" x="390" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Администратор" vertex="1">
+          <mxGeometry height="80" width="40" x="1020" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Просмотр каталога" vertex="1">
+          <mxGeometry height="50" width="120" x="600" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Поиск и сортировка" vertex="1">
+          <mxGeometry height="50" width="120" x="750" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Добавление в корзину" vertex="1">
+          <mxGeometry height="50" width="120" x="600" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Оформление заказа" vertex="1">
+          <mxGeometry height="50" width="120" x="600" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Авторизация" vertex="1">
+          <mxGeometry height="50" width="120" x="750" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Управление товарами" vertex="1">
+          <mxGeometry height="50" width="120" x="600" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Просмотр заказов" vertex="1">
+          <mxGeometry height="50" width="120" x="750" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-11" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-2" style="endArrow=none;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-12" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-2" style="endArrow=none;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-13" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-2" style="endArrow=none;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-14" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-3" style="endArrow=none;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-15" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-3" style="endArrow=none;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-16" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-7" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-8" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OtdKiToaDeNQW_gQfma5-17" edge="1" parent="1" source="OtdKiToaDeNQW_gQfma5-5" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;" target="OtdKiToaDeNQW_gQfma5-4" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
